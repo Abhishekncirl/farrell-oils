@@ -94,15 +94,14 @@ export const site = {
       metaDescription: 'Unleaded petrol from Farrell Oils, Carrickmacross, Co. Monaghan. Ask us about delivery across the Republic of Ireland.',
       name: 'Petrol',
       accent: 'blue',
-      short: 'Quality unleaded petrol for everyday driving and small machinery.',
+      short: 'Quality unleaded petrol for everyday driving vehicles.',
     },
     {
       slug: 'gas-oil',
       metaDescription: 'Marked gas oil (green diesel) for farms, plant and off-road machinery, delivered across the Republic of Ireland by Farrell Oils.',
       name: 'Gas Oil',
       accent: 'green',
-      short:
-        "Marked gas oil (green diesel) for tractors, plant and off-road machinery. Built for Monaghan's farms and sites.",
+      short: 'Marked gas oil (green diesel) for tractors, plant and off-road machinery.',
     },
     {
       slug: 'hvo',
@@ -127,11 +126,11 @@ export const site = {
   copy: {
     heroHeading: 'Fuel you can count on, from people you know.',
     heroIntro:
-      "Farrell Oils supplies Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms, businesses and homes from our base on Main Street, Carrickmacross. One call to Sean and it's sorted.",
+      "Farrell Oils supplies Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms and businesses from our base on Main Street, Carrickmacross. One call to Sean and it's sorted.",
     productsIntro: 'Delivered all across the Republic of Ireland.',
     storyHeading: 'About Farrell Oils',
     story: [
-      "Farrell Oils is a local fuel supplier based in the O'Duffy Centre on Main Street, Carrickmacross, Co. Monaghan. From here we supply Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms, hauliers, contractors, businesses and homes, and we deliver all across the Republic of Ireland.",
+      "Farrell Oils is a local fuel supplier based in the O'Duffy Centre on Main Street, Carrickmacross, Co. Monaghan. From here we supply Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms, hauliers, contractors and businesses, and we deliver all across the Republic of Ireland.",
       "We keep things simple. When you call Farrell Oils you talk to Sean, not a switchboard, and you get a clear, honest price. Whether it's a top-up for the tractor, a full load of diesel for your trucks, HVO for a business moving to a lower-carbon fuel, or bulk AdBlue by tanker or in 1,000 litre IBCs, we listen to what you need and get it to you.",
       "Our customers trust us to keep their farms, fleets and machinery running, and we take that seriously. Fueling, powering, delivering: that's what we do, and we'd be glad to do it for you.",
     ],

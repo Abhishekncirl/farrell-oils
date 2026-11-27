@@ -22,7 +22,7 @@ const sharedBenefits = [
   },
   {
     title: 'Delivered across the Republic of Ireland',
-    text: 'From our base in Carrickmacross we deliver all over the Republic of Ireland to farms, yards, depots and homes.',
+    text: 'From our base in Carrickmacross we deliver all over the Republic of Ireland to farms, yards and depots.',
   },
   {
     title: 'Easy to order',

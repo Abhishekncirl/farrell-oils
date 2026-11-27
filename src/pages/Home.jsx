@@ -71,8 +71,8 @@ export default function Home() {
           </h2>
           <p className="mt-3 text-2xl font-bold text-brand-green-dark">{site.areaServedText}</p>
           <p className="mt-3 text-lg">
-            From our base in {contact.locality}, {contact.region}, we deliver to farms, businesses and homes
-            across the country.
+            From our base in {contact.locality}, {contact.region}, we deliver to farms and businesses across the
+            country.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/get-a-quote" className="btn btn-primary">
