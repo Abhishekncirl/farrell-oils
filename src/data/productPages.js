@@ -21,8 +21,8 @@ const sharedBenefits = [
     text: 'Fuel prices move with the market. We give you a clear quote for your order, with no hidden extras.',
   },
   {
-    title: 'Delivered across Ireland',
-    text: 'From our base in Carrickmacross we deliver all over Ireland, north and south, to farms, yards, depots and homes.',
+    title: 'Delivered across the Republic of Ireland',
+    text: 'From our base in Carrickmacross we deliver all over the Republic of Ireland to farms, yards, depots and homes.',
   },
   {
     title: 'Easy to order',
@@ -39,9 +39,9 @@ export const productPages = {
     // Farrell Oils' own tanker.
     image: 'products/derv.webp',
     imageAlt: 'Farrell Oils fuel tanker lorry in Farrell Oils livery under a blue sky',
-    subtitle: 'Keeping Ireland moving',
+    subtitle: 'Keeping the Republic of Ireland moving',
     intro:
-      'Derv is road diesel, the fuel that keeps cars, vans, trucks and buses on the road. Farrell Oils supplies derv in bulk to hauliers, fleets, contractors, farms and businesses, delivered straight into your own storage tank anywhere in Ireland.',
+      'Derv is road diesel, the fuel that keeps cars, vans, trucks and buses on the road. Farrell Oils supplies derv in bulk to hauliers, fleets, contractors, farms and businesses, delivered straight into your own storage tank anywhere in the Republic of Ireland.',
     featureTitle: 'Reliable road diesel for your fleet',
     feature: [
       'If your business runs on wheels, running out of fuel costs you time and money. Keeping your own tank topped up means your drivers fill up in the yard instead of at the forecourt, and you always know what fuel is going into your vehicles.',
@@ -85,7 +85,7 @@ export const productPages = {
     imageAlt: 'Green tractor pulling a cultivator across a stubble field',
     subtitle: 'Marked gas oil for farms, plant and machinery',
     intro:
-      'Gas oil, often called green diesel, is marked fuel for agricultural and off-road use. Farrell Oils delivers gas oil to farms, contractors and businesses all across Ireland, keeping tractors, plant and machinery working.',
+      'Gas oil, often called green diesel, is marked fuel for agricultural and off-road use. Farrell Oils delivers gas oil to farms, contractors and businesses all across the Republic of Ireland, keeping tractors, plant and machinery working.',
     featureTitle: 'Built for farms and sites',
     feature: [
       'From busy silage and harvest seasons to winter feeding, your machinery needs fuel when the work needs doing. Keep your farm or yard tank topped up with gas oil from Farrell Oils and stay ahead of the busy times.',

@@ -58,9 +58,9 @@ export const site = {
     sun: { closed: false, opens: '11:00', closes: '17:00' },
   },
 
-  // Confirmed by the client: delivery anywhere in Ireland.
-  areaServed: ['Ireland'],
-  areaServedText: 'We deliver all across Ireland.',
+  // Confirmed by the client: delivery anywhere in the Republic of Ireland (not Northern Ireland).
+  areaServed: ['Republic of Ireland'],
+  areaServedText: 'We deliver all across the Republic of Ireland.',
 
   // [TODO: confirm social media links] Add full URLs, leave empty to hide.
   social: {
@@ -84,21 +84,21 @@ export const site = {
   products: [
     {
       slug: 'derv',
-      metaDescription: 'Derv (road diesel) delivered by Farrell Oils of Carrickmacross to fleets, hauliers, farms and businesses all across Ireland.',
+      metaDescription: 'Derv (road diesel) delivered by Farrell Oils of Carrickmacross to fleets, hauliers, farms and businesses across the Republic of Ireland.',
       name: 'Derv',
       accent: 'blue',
       short: 'Clean, reliable road diesel for cars, vans, trucks and fleets. Keep your business on the road.',
     },
     {
       slug: 'petrol',
-      metaDescription: 'Unleaded petrol from Farrell Oils, Carrickmacross, Co. Monaghan. Ask us about supply and delivery across Ireland.',
+      metaDescription: 'Unleaded petrol from Farrell Oils, Carrickmacross, Co. Monaghan. Ask us about delivery across the Republic of Ireland.',
       name: 'Petrol',
       accent: 'blue',
       short: 'Quality unleaded petrol for everyday driving and small machinery.',
     },
     {
       slug: 'gas-oil',
-      metaDescription: 'Marked gas oil (green diesel) for farms, plant and off-road machinery, delivered across Ireland by Farrell Oils of Carrickmacross.',
+      metaDescription: 'Marked gas oil (green diesel) for farms, plant and off-road machinery, delivered across the Republic of Ireland by Farrell Oils.',
       name: 'Gas Oil',
       accent: 'green',
       short:
@@ -106,7 +106,7 @@ export const site = {
     },
     {
       slug: 'hvo',
-      metaDescription: 'HVO Green and HVO White, a renewable alternative to diesel, delivered across Ireland by Farrell Oils of Carrickmacross.',
+      metaDescription: 'HVO Green and HVO White, a renewable alternative to diesel, delivered across the Republic of Ireland by Farrell Oils.',
       name: 'HVO',
       accent: 'green',
       short: 'HVO (Hydrotreated Vegetable Oil), a renewable alternative to diesel. Available in green and white.',
@@ -128,10 +128,10 @@ export const site = {
     heroHeading: 'Fuel you can count on, from people you know.',
     heroIntro:
       "Farrell Oils supplies Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms, businesses and homes from our base on Main Street, Carrickmacross. One call to Sean and it's sorted.",
-    productsIntro: 'Delivered all across Ireland.',
+    productsIntro: 'Delivered all across the Republic of Ireland.',
     storyHeading: 'About Farrell Oils',
     story: [
-      "Farrell Oils is a local fuel supplier based in the O'Duffy Centre on Main Street, Carrickmacross, Co. Monaghan. From here we supply Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms, hauliers, contractors, businesses and homes, and we deliver all across Ireland, north and south.",
+      "Farrell Oils is a local fuel supplier based in the O'Duffy Centre on Main Street, Carrickmacross, Co. Monaghan. From here we supply Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms, hauliers, contractors, businesses and homes, and we deliver all across the Republic of Ireland.",
       "We keep things simple. When you call Farrell Oils you talk to Sean, not a switchboard, and you get a clear, honest price. Whether it's a top-up for the tractor, a full load of diesel for your trucks, HVO for a business moving to a lower-carbon fuel, or bulk AdBlue by tanker or in 1,000 litre IBCs, we listen to what you need and get it to you.",
       "Our customers trust us to keep their farms, fleets and machinery running, and we take that seriously. Fueling, powering, delivering: that's what we do, and we'd be glad to do it for you.",
     ],
@@ -140,7 +140,7 @@ export const site = {
       { title: 'One name, one number', text: 'You deal with Sean, not a switchboard.' },
       { title: 'Straight pricing', text: 'Clear quotes with no surprises.' },
       { title: 'Farm to fleet', text: 'From a top-up for the tractor to bulk diesel for your trucks.' },
-      { title: 'Nationwide delivery', text: 'We deliver all across Ireland.' },
+      { title: 'Nationwide delivery', text: 'We deliver all across the Republic of Ireland.' },
     ],
     ctaHeading: 'Running low?',
     // {phone} is replaced with the live number from Admin > Settings.
@@ -178,10 +178,10 @@ export const site = {
     'green diesel',
     'AdBlue',
     'HVO',
-    'HVO fuel Ireland',
+    'HVO fuel Republic of Ireland',
     'bulk AdBlue',
     'AdBlue IBC',
-    'fuel delivery Ireland',
+    'fuel delivery Republic of Ireland',
     'BluePlus AdBlue',
     'agricultural fuel',
     'commercial fuel',
@@ -209,7 +209,7 @@ export const routes = [
     name: 'Home',
     nav: 'Home',
     description:
-      `Farrell Oils, Carrickmacross, Co. Monaghan. Derv, petrol, gas oil, HVO and BluePlus AdBlue delivered across Ireland. Call ${PHONE}.`,
+      `Farrell Oils, Carrickmacross, Co. Monaghan. Derv, petrol, gas oil, HVO and BluePlus AdBlue delivered across the Republic of Ireland. Call ${PHONE}.`,
     changefreq: 'weekly',
     priority: '1.0',
   },
@@ -218,7 +218,7 @@ export const routes = [
     name: 'Get a Quote',
     nav: 'Get a Quote',
     description:
-      `Request a fuel quote from Farrell Oils for derv, petrol, gas oil, HVO or AdBlue. Delivery across Ireland. Or call ${PHONE}.`,
+      `Request a fuel quote from Farrell Oils for derv, petrol, gas oil, HVO or AdBlue. Delivery across the Republic of Ireland. Call ${PHONE}.`,
     changefreq: 'monthly',
     priority: '0.9',
   },

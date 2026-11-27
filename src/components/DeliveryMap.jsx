@@ -6,9 +6,7 @@ const [, , W, H] = VIEWBOX.split(' ').map(Number);
 const PADDED_VIEWBOX = `0 -10 ${W + 70} ${H + 20}`;
 
 const BASE = PLACES.Carrickmacross;
-const TOWNS = ['Belfast', 'Donegal', 'Sligo', 'Galway', 'Athlone', 'Dublin', 'Limerick', 'Kerry', 'Cork', 'Waterford'];
-// East-coast towns whose label goes to the right, out over the sea.
-const LABEL_RIGHT = new Set(['Belfast']);
+const TOWNS = ['Donegal', 'Sligo', 'Galway', 'Athlone', 'Dublin', 'Limerick', 'Kerry', 'Cork', 'Waterford'];
 
 // Gentle curve from the base to a town, bowed to one side.
 function route([x1, y1], [x2, y2]) {
@@ -19,7 +17,7 @@ function route([x1, y1], [x2, y2]) {
   return `M${x1} ${y1}Q${mx - dy * 0.2} ${my + dx * 0.2} ${x2} ${y2}`;
 }
 
-/** Map of Ireland showing delivery routes out from Carrickmacross. */
+/** Map of the Republic of Ireland showing delivery routes out from Carrickmacross. */
 export default function DeliveryMap({ className = '' }) {
   // Play the route animation when the map is actually on screen, not on page load.
   const ref = useRef(null);
@@ -54,7 +52,7 @@ export default function DeliveryMap({ className = '' }) {
         xmlns="http://www.w3.org/2000/svg"
       >
         <title id="delivery-map-title">
-          Map of Ireland. Farrell Oils is based in Carrickmacross, Co. Monaghan and delivers all across Ireland.
+          Map of the Republic of Ireland. Farrell Oils is based in Carrickmacross, Co. Monaghan and delivers all across the Republic of Ireland.
         </title>
 
         <path d={IRELAND_PATH} fill="var(--color-brand-green-light)" stroke="var(--color-brand-green-dark)" strokeWidth="1.2" strokeLinejoin="round" />
@@ -73,7 +71,7 @@ export default function DeliveryMap({ className = '' }) {
 
         {TOWNS.map((town) => {
           const [x, y] = PLACES[town];
-          const labelLeft = x > 250 && !LABEL_RIGHT.has(town);
+          const labelLeft = x > 250;
           return (
             <g key={town}>
               <circle cx={x} cy={y} r="5" fill="#FFFFFF" stroke="var(--color-brand-blue)" strokeWidth="2.5" />
@@ -116,7 +114,7 @@ export default function DeliveryMap({ className = '' }) {
           </text>
         </g>
       </svg>
-      <figcaption className="sr-only">Towns shown are examples. We deliver anywhere in Ireland.</figcaption>
+      <figcaption className="sr-only">Towns shown are examples. We deliver anywhere in the Republic of Ireland.</figcaption>
     </figure>
   );
 }

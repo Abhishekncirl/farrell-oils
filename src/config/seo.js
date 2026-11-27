@@ -21,7 +21,7 @@ export function buildJsonLd() {
     }));
 
   const areaServed = site.areaServed.length
-    ? site.areaServed.map((name) => ({ '@type': name === 'Ireland' ? 'Country' : 'AdministrativeArea', name }))
+    ? site.areaServed.map((name) => ({ '@type': name.endsWith('Ireland') ? 'Country' : 'AdministrativeArea', name }))
     : site.areaServedText;
 
   const sameAs = Object.values(site.social).filter(Boolean);
