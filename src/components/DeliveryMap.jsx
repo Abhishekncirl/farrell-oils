@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { NI_LABEL, NI_PATH, PLACES, ROI_PATH, VIEWBOX } from '../data/irelandMap.js';
+import { NI_PATH, PLACES, ROI_PATH, VIEWBOX } from '../data/irelandMap.js';
 
 // Extra room on the right and top so the base label is not clipped.
 const [, , W, H] = VIEWBOX.split(' ').map(Number);
@@ -17,7 +17,7 @@ function route([x1, y1], [x2, y2]) {
   return `M${x1} ${y1}Q${mx - dy * 0.2} ${my + dx * 0.2} ${x2} ${y2}`;
 }
 
-/** Map of the island of Ireland: delivery routes across the Republic from Carrickmacross; Northern Ireland shown in grey (not served). */
+/** Map of the island of Ireland with delivery routes to towns in the Republic of Ireland. */
 export default function DeliveryMap({ className = '' }) {
   // Play the route animation when the map is actually on screen, not on page load.
   const ref = useRef(null);
@@ -52,29 +52,17 @@ export default function DeliveryMap({ className = '' }) {
         xmlns="http://www.w3.org/2000/svg"
       >
         <title id="delivery-map-title">
-          Map of the island of Ireland. Farrell Oils is based in Carrickmacross, Co. Monaghan and delivers all across the Republic of Ireland. Northern Ireland is shown in grey.
+          Map of the island of Ireland. Farrell Oils is based in Carrickmacross, Co. Monaghan and delivers all across the Republic of Ireland.
         </title>
 
-        {/* Northern Ireland: part of the island, outside the delivery area */}
-        <path d={NI_PATH} fill="#E5E7EB" stroke="#9CA3AF" strokeWidth="1.2" strokeLinejoin="round" />
-        {/* Republic of Ireland: delivery area */}
-        <path d={ROI_PATH} fill="var(--color-brand-green-light)" stroke="var(--color-brand-green-dark)" strokeWidth="1.2" strokeLinejoin="round" />
-        <text
-          x={NI_LABEL[0]}
-          y={NI_LABEL[1]}
-          textAnchor="middle"
-          fontSize="11"
-          fontWeight="700"
-          fill="#4B5563"
-          paintOrder="stroke"
-          stroke="#E5E7EB"
-          strokeWidth="3"
-        >
-          <tspan x={NI_LABEL[0]}>Northern</tspan>
-          <tspan x={NI_LABEL[0]} dy="13">
-            Ireland
-          </tspan>
-        </text>
+        {/* Whole island, one colour (routes only go to towns in the Republic) */}
+        <path
+          d={`${ROI_PATH}${NI_PATH}`}
+          fill="var(--color-brand-green-light)"
+          stroke="var(--color-brand-green-dark)"
+          strokeWidth="1.2"
+          strokeLinejoin="round"
+        />
 
         <g fill="none" stroke="var(--color-brand-blue)" strokeWidth="2" strokeLinecap="round">
           {TOWNS.map((town, i) => (
@@ -133,17 +121,7 @@ export default function DeliveryMap({ className = '' }) {
           </text>
         </g>
       </svg>
-      <figcaption className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-gray-700">
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="h-3 w-5 rounded-sm border border-brand-green-dark bg-brand-green-light" />
-          Delivery area: Republic of Ireland
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="h-3 w-5 rounded-sm border border-gray-400 bg-gray-200" />
-          Northern Ireland
-        </span>
-        <span className="sr-only">Towns shown are examples. We deliver anywhere in the Republic of Ireland.</span>
-      </figcaption>
+      <figcaption className="sr-only">Towns shown are examples. We deliver anywhere in the Republic of Ireland.</figcaption>
     </figure>
   );
 }
