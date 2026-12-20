@@ -46,6 +46,7 @@ export function buildJsonLd() {
       postalCode: known(address.postalCode),
       addressCountry: address.countryCode,
     },
+    geo: { '@type': 'GeoCoordinates', latitude: address.geo.lat, longitude: address.geo.lon },
     contactPoint: {
       '@type': 'ContactPoint',
       name: contact.person,

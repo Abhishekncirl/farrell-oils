@@ -9,8 +9,8 @@ export const NI_PATH =
 export const NI_LABEL = [320,89];
 export const PLACES = {
   "Rush": [
-    344.6,
-    241.7
+    344.1,
+    241.6
   ],
   "Cork": [
     166.3,

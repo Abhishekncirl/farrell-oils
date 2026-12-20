@@ -44,6 +44,8 @@ export const site = {
     postalCode: 'K56 AW99',
     country: 'Ireland',
     countryCode: 'IE',
+    // Map pin for the Contact page (OpenStreetMap: The Cross, Upper Main Street, Rush).
+    geo: { lat: 53.52323, lon: -6.0977 },
   },
 
   // Default opening hours (24h "HH:MM"). Staff can change the live hours in

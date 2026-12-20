@@ -45,7 +45,7 @@ const roiPath = toPath(polysOf('Ireland'));
 const niPath = toPath(polysOf('United Kingdom'));
 
 const places = {
-  Rush: [-6.0915, 53.5225],
+  Rush: [-6.0977, 53.5232],
   Cork: [-8.4756, 51.8985],
   Galway: [-9.0568, 53.2707],
   Limerick: [-8.6267, 52.6638],

@@ -1,5 +1,6 @@
 import { useContact } from '../context/ContactContext.jsx';
 import EnquiryForm from '../components/EnquiryForm.jsx';
+import LocationMap from '../components/LocationMap.jsx';
 import OpeningHours from '../components/OpeningHours.jsx';
 import Seo from '../components/Seo.jsx';
 import PageHeader from '../components/PageHeader.jsx';
@@ -62,9 +63,7 @@ export default function Contact() {
           <h2 id="map-heading" className="text-2xl font-extrabold text-brand-blue">
             Find us
           </h2>
-          <div className="placeholder mt-6 flex aspect-video items-center justify-center text-center">
-            [TODO: map embed once Eircode is confirmed]
-          </div>
+          <LocationMap />
         </section>
       </div>
 
