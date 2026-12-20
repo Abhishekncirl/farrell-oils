@@ -125,6 +125,7 @@ export function htmlTokens() {
     SITE_URL: site.url,
     SITE_NAME: site.name,
     PHONE: site.contact.phoneDisplay,
+    LOCATION: `${site.address.locality}, ${site.address.region}`,
     LOCALE: site.locale,
     OG_IMAGE: `${site.url}${site.images.ogImage}`,
     OG_IMAGE_ALT: site.images.ogImageAlt,

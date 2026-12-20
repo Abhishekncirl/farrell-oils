@@ -37,11 +37,11 @@ export const site = {
   },
 
   address: {
-    building: "O'Duffy Centre",
+    building: 'The Cross',
     street: 'Main Street',
-    locality: 'Carrickmacross',
-    region: 'Co. Monaghan',
-    postalCode: todo('confirm Eircode'),
+    locality: 'Rush',
+    region: 'Co. Dublin',
+    postalCode: 'K56 AW99',
     country: 'Ireland',
     countryCode: 'IE',
   },
@@ -77,21 +77,21 @@ export const site = {
     logo: '/logo.png',
     // 1200x630, generated from the logo. Social sites do not accept SVG.
     ogImage: '/og-image.png',
-    ogImageAlt: 'Farrell Oils, fuel supplier in Carrickmacross, Co. Monaghan',
+    ogImageAlt: 'Farrell Oils, fuel supplier in Rush, Co. Dublin',
   },
 
   // Order here is the order on the site. `points` show as bullets on /products.
   products: [
     {
       slug: 'derv',
-      metaDescription: 'Derv (road diesel) delivered by Farrell Oils of Carrickmacross to fleets, hauliers, farms and businesses across the Republic of Ireland.',
+      metaDescription: 'Derv (road diesel) delivered by Farrell Oils of Rush, Co. Dublin to fleets, hauliers, farms and businesses across the Republic of Ireland.',
       name: 'Derv',
       accent: 'blue',
       short: 'Clean, reliable road diesel for cars, vans, trucks and fleets. Keep your business on the road.',
     },
     {
       slug: 'petrol',
-      metaDescription: 'Unleaded petrol from Farrell Oils, Carrickmacross, Co. Monaghan. Ask us about delivery across the Republic of Ireland.',
+      metaDescription: 'Unleaded petrol from Farrell Oils, Rush, Co. Dublin. Ask us about delivery across the Republic of Ireland.',
       name: 'Petrol',
       accent: 'blue',
       short: 'Quality unleaded petrol for everyday driving vehicles.',
@@ -113,7 +113,7 @@ export const site = {
     },
     {
       slug: 'adblue',
-      metaDescription: 'BluePlus AdBlue in 5L, 10L and 18L containers, 1,000L IBCs or bulk by tanker, from Farrell Oils of Carrickmacross. Nationwide delivery.',
+      metaDescription: 'BluePlus AdBlue in 5L, 10L and 18L containers, 1,000L IBCs or bulk by tanker, from Farrell Oils of Rush, Co. Dublin. Nationwide delivery.',
       name: 'AdBlue',
       brand: 'BluePlus AdBlue',
       accent: 'blue',
@@ -126,16 +126,16 @@ export const site = {
   copy: {
     heroHeading: 'Fuel you can count on, from people you know.',
     heroIntro:
-      "Farrell Oils supplies Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms and businesses from our base on Main Street, Carrickmacross. One call to Sean and it's sorted.",
+      "Farrell Oils supplies Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms and businesses from our base on Main Street, Rush, Co. Dublin. One call to Sean and it's sorted.",
     productsIntro: 'Delivered all across the Republic of Ireland.',
     storyHeading: 'About Farrell Oils',
     story: [
-      "Farrell Oils is a local fuel supplier based in the O'Duffy Centre on Main Street, Carrickmacross, Co. Monaghan. From here we supply Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms, hauliers, contractors and businesses, and we deliver all across the Republic of Ireland.",
+      "Farrell Oils is a local fuel supplier based at The Cross on Main Street, Rush, Co. Dublin. From here we supply Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms, hauliers, contractors and businesses, and we deliver all across the Republic of Ireland.",
       "We keep things simple. When you call Farrell Oils you talk to Sean, not a switchboard, and you get a clear, honest price. Whether it's a top-up for the tractor, a full load of diesel for your trucks, HVO for a business moving to a lower-carbon fuel, or bulk AdBlue by tanker or in 1,000 litre IBCs, we listen to what you need and get it to you.",
       "Our customers trust us to keep their farms, fleets and machinery running, and we take that seriously. Fueling, powering, delivering: that's what we do, and we'd be glad to do it for you.",
     ],
     whyChooseUs: [
-      { title: 'Local', text: "Based in the O'Duffy Centre, Main Street, Carrickmacross." },
+      { title: 'Local', text: 'Based at The Cross, Main Street, Rush, Co. Dublin.' },
       { title: 'One name, one number', text: 'You deal with Sean, not a switchboard.' },
       { title: 'Straight pricing', text: 'Clear quotes with no surprises.' },
       { title: 'Farm to fleet', text: 'From a top-up for the tractor to bulk diesel for your trucks.' },
@@ -167,9 +167,9 @@ export const site = {
 
   keywords: [
     'Farrell Oils',
-    'Carrickmacross',
-    'Co. Monaghan',
-    'fuel delivery Monaghan',
+    'Rush',
+    'Co. Dublin',
+    'fuel delivery Dublin',
     'derv',
     'diesel',
     'petrol',
@@ -198,7 +198,7 @@ export const fullAddress = [
   site.address.country,
 ].join(', ');
 
-/** Per-route metadata. Title pattern: "Page Name | Farrell Oils | Carrickmacross, Co. Monaghan". */
+/** Per-route metadata. Title pattern: "Page Name | Farrell Oils | Rush, Co. Dublin". */
 export const titleSuffix = `${site.name} | ${site.address.locality}, ${site.address.region}`;
 export const pageTitle = (pageName) => `${pageName} | ${titleSuffix}`;
 
@@ -208,7 +208,7 @@ export const routes = [
     name: 'Home',
     nav: 'Home',
     description:
-      `Farrell Oils, Carrickmacross, Co. Monaghan. Derv, petrol, gas oil, HVO and BluePlus AdBlue delivered across the Republic of Ireland. Call ${PHONE}.`,
+      `Farrell Oils, Rush, Co. Dublin. Derv, petrol, gas oil, HVO and BluePlus AdBlue delivered across the Republic of Ireland. Call ${PHONE}.`,
     changefreq: 'weekly',
     priority: '1.0',
   },
@@ -226,7 +226,7 @@ export const routes = [
     name: 'Contact',
     nav: 'Contact',
     description:
-      `Contact Farrell Oils, O'Duffy Centre, Main Street, Carrickmacross, Co. Monaghan. Call Sean Farrell on ${PHONE}.`,
+      `Contact Farrell Oils, The Cross, Main Street, Rush, Co. Dublin, K56 AW99. Call Sean Farrell on ${PHONE}.`,
     changefreq: 'yearly',
     priority: '0.7',
   },

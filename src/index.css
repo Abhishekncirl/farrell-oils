@@ -104,8 +104,8 @@
     opacity: 0;
   }
   .delivery-map.is-visible .delivery-pulse {
-    /* starts as the last route finishes (9 routes: 8 x 0.25s delay + 1.2s draw) */
-    animation: pin-pulse 2s ease-out 3.2s 3;
+    /* starts as the last route finishes (8 routes: 7 x 0.25s delay + 1.2s draw) */
+    animation: pin-pulse 2s ease-out 2.95s 3;
   }
 }
 

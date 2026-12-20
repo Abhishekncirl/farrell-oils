@@ -174,7 +174,7 @@ function DetailsForm({ saved, updatedAt, persist }) {
         {field('building')}
         {field('street')}
         {field('locality')}
-        {field('region', { hint: 'e.g. Co. Monaghan' })}
+        {field('region', { hint: 'e.g. Co. Dublin' })}
         {field('eircode', { maxLength: 10, hint: 'Leave blank to hide it.' })}
       </div>
 

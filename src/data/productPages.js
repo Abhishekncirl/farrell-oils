@@ -22,7 +22,7 @@ const sharedBenefits = [
   },
   {
     title: 'Delivered across the Republic of Ireland',
-    text: 'From our base in Carrickmacross we deliver all over the Republic of Ireland to farms, yards and depots.',
+    text: 'From our base in Rush, Co. Dublin we deliver all over the Republic of Ireland to farms, yards and depots.',
   },
   {
     title: 'Easy to order',
@@ -30,7 +30,7 @@ const sharedBenefits = [
   },
   {
     title: 'A local business',
-    text: "We're based on Main Street, Carrickmacross. Our customers are our neighbours, and we work hard to keep it that way.",
+    text: "We're based on Main Street, Rush, Co. Dublin. Our customers are our neighbours, and we work hard to keep it that way.",
   },
 ];
 

@@ -5,8 +5,9 @@ import { NI_PATH, PLACES, ROI_PATH, VIEWBOX } from '../data/irelandMap.js';
 const [, , W, H] = VIEWBOX.split(' ').map(Number);
 const PADDED_VIEWBOX = `0 -10 ${W + 70} ${H + 20}`;
 
-const BASE = PLACES.Carrickmacross;
-const TOWNS = ['Donegal', 'Sligo', 'Galway', 'Athlone', 'Dublin', 'Limerick', 'Kerry', 'Cork', 'Waterford'];
+const BASE = PLACES.Rush;
+// Example destinations (Dublin is left out: it sits right next to the Rush base pin).
+const TOWNS = ['Donegal', 'Sligo', 'Galway', 'Athlone', 'Limerick', 'Kerry', 'Cork', 'Waterford'];
 
 // Gentle curve from the base to a town, bowed to one side.
 function route([x1, y1], [x2, y2]) {
@@ -52,7 +53,7 @@ export default function DeliveryMap({ className = '' }) {
         xmlns="http://www.w3.org/2000/svg"
       >
         <title id="delivery-map-title">
-          Map of the island of Ireland. Farrell Oils is based in Carrickmacross, Co. Monaghan and delivers all across the Republic of Ireland.
+          Map of the island of Ireland. Farrell Oils is based in Rush, Co. Dublin and delivers all across the Republic of Ireland.
         </title>
 
         {/* Whole island, one colour (routes only go to towns in the Republic) */}
@@ -99,7 +100,7 @@ export default function DeliveryMap({ className = '' }) {
           );
         })}
 
-        {/* Base: oil-drop pin at Carrickmacross */}
+        {/* Base: oil-drop pin at Rush */}
         <g transform={`translate(${BASE[0]} ${BASE[1]})`}>
           <circle r="16" fill="var(--color-brand-green)" opacity="0.25" className="delivery-pulse" />
           <path d="M0 -30C0 -30 -11 -16 -11 -8a11 11 0 0 0 22 0C11 -16 0 -30 0 -30Z" fill="var(--color-brand-green-dark)" stroke="#FFFFFF" strokeWidth="2" />
@@ -114,7 +115,7 @@ export default function DeliveryMap({ className = '' }) {
             stroke="#FFFFFF"
             strokeWidth="4"
           >
-            Carrickmacross
+            Rush
           </text>
           <text x="16" y="4" fontSize="12" fontWeight="700" fill="var(--color-brand-green-deep)" paintOrder="stroke" stroke="#FFFFFF" strokeWidth="4">
             Our base

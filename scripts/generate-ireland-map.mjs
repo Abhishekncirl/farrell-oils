@@ -45,8 +45,7 @@ const roiPath = toPath(polysOf('Ireland'));
 const niPath = toPath(polysOf('United Kingdom'));
 
 const places = {
-  Carrickmacross: [-6.7186, 53.9775],
-  Dublin: [-6.2603, 53.3498],
+  Rush: [-6.0915, 53.5225],
   Cork: [-8.4756, 51.8985],
   Galway: [-9.0568, 53.2707],
   Limerick: [-8.6267, 52.6638],
