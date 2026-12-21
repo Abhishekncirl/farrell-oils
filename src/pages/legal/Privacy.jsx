@@ -62,6 +62,19 @@ export default function Privacy() {
             This website does not use advertising or analytics cookies and does not track you. Fonts are loaded from
             Google Fonts, which receives your device&apos;s IP address in order to deliver them.
           </p>
+          <p>
+            The map on our Contact page is provided by Google Maps. It only loads if you click &quot;Show Google
+            Map&quot;; Google may then set cookies and receive your IP address, under{' '}
+            <a
+              href="https://policies.google.com/privacy"
+              className="font-bold text-brand-blue underline"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Google&apos;s Privacy Policy
+            </a>
+            .
+          </p>
         </LegalSection>
 
         <LegalSection heading="6. How long we keep it">
