@@ -108,6 +108,32 @@ service cloud.firestore {
       );
     }
 
+    // ---- Job vacancies (Admin > Careers) ----
+    // The public can read published vacancies only; admins manage all of them.
+    function isValidVacancy(d) {
+      let fields = ['title', 'location', 'employmentType', 'summary', 'description',
+                    'closingDate', 'published', 'createdAt', 'updatedAt'];
+      return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+        && str(d.title, 1, 120)
+        && str(d.location, 0, 120)
+        && d.employmentType in ['Full-time', 'Part-time', 'Contract', 'Temporary', 'Seasonal']
+        && str(d.summary, 0, 300)
+        && str(d.description, 0, 10000)
+        && (d.closingDate == '' || (d.closingDate is string && d.closingDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+        && d.published is bool
+        && d.createdAt is timestamp
+        && d.updatedAt == request.time;
+    }
+
+    match /vacancies/{vacancyId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidVacancy(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin() && isValidVacancy(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

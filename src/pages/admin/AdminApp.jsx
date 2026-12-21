@@ -6,6 +6,7 @@ import { AuthProvider, ProtectedRoute, useAuth } from './auth.jsx';
 import LoginPage from './LoginPage.jsx';
 import EnquiriesPage from './EnquiriesPage.jsx';
 import SettingsPage from './SettingsPage.jsx';
+import CareersAdmin from './CareersAdmin.jsx';
 
 /** Admin area, code-split from the public site and kept out of search results. */
 export default function AdminApp() {
@@ -25,6 +26,7 @@ export default function AdminApp() {
           }
         >
           <Route index element={<EnquiriesPage />} />
+          <Route path="careers" element={<CareersAdmin />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/admin" replace />} />
@@ -59,6 +61,7 @@ function AdminLayout() {
           <ul className="flex gap-1">
             {[
               ['/admin', 'Enquiries'],
+              ['/admin/careers', 'Careers'],
               ['/admin/settings', 'Settings'],
             ].map(([to, label]) => (
               <li key={to}>

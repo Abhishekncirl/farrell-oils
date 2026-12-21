@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx';
 import ProductPage from './pages/ProductPage.jsx';
 import GetAQuote from './pages/GetAQuote.jsx';
 import Contact from './pages/Contact.jsx';
+import Careers from './pages/Careers.jsx';
 import Terms from './pages/legal/Terms.jsx';
 import Privacy from './pages/legal/Privacy.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="products" element={<Navigate to="/#products" replace />} />
         <Route path="products/:slug" element={<ProductPage />} />
         <Route path="get-a-quote" element={<GetAQuote />} />
+        <Route path="careers" element={<Careers />} />
         <Route path="contact" element={<Contact />} />
         <Route path="terms" element={<Terms />} />
         <Route path="privacy" element={<Privacy />} />

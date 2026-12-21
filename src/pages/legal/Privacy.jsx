@@ -57,7 +57,15 @@ export default function Privacy() {
           </p>
         </LegalSection>
 
-        <LegalSection heading="5. Cookies">
+        <LegalSection heading="5. Job applications">
+          <p>
+            If you apply for a job by email, we use your CV and the details you send only to consider your application
+            and contact you about it. We do not share them outside {site.name}, and we delete them when they are no
+            longer needed for recruitment.
+          </p>
+        </LegalSection>
+
+        <LegalSection heading="6. Cookies">
           <p>
             This website does not use advertising or analytics cookies and does not track you. Fonts are loaded from
             Google Fonts, which receives your device&apos;s IP address in order to deliver them.
@@ -77,7 +85,7 @@ export default function Privacy() {
           </p>
         </LegalSection>
 
-        <LegalSection heading="6. How long we keep it">
+        <LegalSection heading="7. How long we keep it">
           <p>
             We keep enquiries only as long as needed to deal with your request. Records of orders and deliveries are
             kept for as long as Irish tax and accounting law requires. Enquiries that do not lead to an order are
@@ -85,7 +93,7 @@ export default function Privacy() {
           </p>
         </LegalSection>
 
-        <LegalSection heading="7. Your rights">
+        <LegalSection heading="8. Your rights">
           <p>
             Under GDPR you can ask to see the information we hold about you, have it corrected or deleted, restrict or
             object to how we use it, or receive a copy of it. To do any of these, contact us at <ContactLinks />.
@@ -104,7 +112,7 @@ export default function Privacy() {
           </p>
         </LegalSection>
 
-        <LegalSection heading="8. Contact">
+        <LegalSection heading="9. Contact">
           <p>
             Questions about this policy: <ContactLinks />. See also our{' '}
             <Link to="/terms" className="font-bold text-brand-blue underline">

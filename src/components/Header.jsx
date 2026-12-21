@@ -10,6 +10,7 @@ const isProducts = (l) => (l.pathname === '/' && l.hash === '#products') || l.pa
 const navItems = [
   { to: '/', label: 'Home', isActive: (l) => l.pathname === '/' && !isProducts(l) },
   { to: PRODUCTS_SECTION, label: 'Products', isActive: isProducts },
+  { to: '/careers', label: 'Careers', isActive: (l) => l.pathname === '/careers' },
   { to: '/contact', label: 'Contact', isActive: (l) => l.pathname === '/contact' },
 ];
 
