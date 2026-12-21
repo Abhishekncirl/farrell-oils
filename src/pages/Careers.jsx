@@ -8,7 +8,7 @@ import { SCHEMA_EMPLOYMENT_TYPE, formatClosingDate, listOpenVacancies } from '..
 import Seo from '../components/Seo.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import JobDescription from '../components/JobDescription.jsx';
-import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from '../components/icons.jsx';
+import { ClockIcon, MailIcon, MapPinIcon } from '../components/icons.jsx';
 
 export default function Careers() {
   const contact = useContact();
@@ -117,10 +117,6 @@ export default function Careers() {
                   <a href={applyHref(v)} className="btn btn-primary">
                     <MailIcon className="h-5 w-5" />
                     Apply by email
-                  </a>
-                  <a href={contact.phoneHref} className="btn btn-secondary">
-                    <PhoneIcon className="h-5 w-5" />
-                    {contact.phone}
                   </a>
                 </div>
               </li>
