@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const base = import.meta.env.BASE_URL;
 
@@ -32,12 +32,16 @@ const prefersReducedMotion = () =>
 
 /**
  * Home hero slideshow: one photo at a time, cross-fading to the next every 5s.
- * Pauses while hovered or focused and when the tab is hidden; with reduced
- * motion it stays on the first photo.
+ * Previous/next buttons sit in the bottom-right corner, and on touch screens
+ * the photo can be swiped. Any manual change restarts the 5s timer.
+ * Pauses while hovered and when the tab is hidden; with reduced motion it
+ * only changes when the visitor asks.
  */
 export default function HeroSlideshow() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [manualAt, setManualAt] = useState(0); // restarts the timer after a manual change
+  const swipe = useRef(null);
 
   useEffect(() => {
     if (paused || prefersReducedMotion()) return undefined;
@@ -45,13 +49,39 @@ export default function HeroSlideshow() {
       if (!document.hidden) setActive((i) => (i + 1) % SLIDES.length);
     }, INTERVAL_MS);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [paused, manualAt]);
+
+  const step = (dir) => {
+    setActive((i) => (i + dir + SLIDES.length) % SLIDES.length);
+    setManualAt(Date.now());
+  };
+
+  // Horizontal swipe on touch/pen: past 40px and more sideways than up/down.
+  const onPointerDown = (e) => {
+    if (e.pointerType === 'mouse') return;
+    swipe.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerUp = (e) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  };
 
   return (
     <div
       className="hero-slideshow relative overflow-hidden rounded-3xl shadow-xl shadow-brand-blue/15"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => {
+        swipe.current = null;
+      }}
+      aria-roledescription="carousel"
+      aria-label="Farrell Oils tanker photos"
     >
       {SLIDES.map((s, i) => (
         <img
@@ -71,6 +101,27 @@ export default function HeroSlideshow() {
           className={`hero-slide-img ${i === active ? 'is-active' : ''}`}
         />
       ))}
+
+      {/* Previous / next, bottom-right corner */}
+      <div className="absolute right-3 bottom-3 flex gap-2 sm:right-4 sm:bottom-4">
+        <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="hero-nav-btn">
+          <Chevron dir="left" />
+        </button>
+        <button type="button" onClick={() => step(1)} aria-label="Next photo" className="hero-nav-btn">
+          <Chevron dir="right" />
+        </button>
+      </div>
+      <p className="sr-only" aria-live="polite">
+        Photo {active + 1} of {SLIDES.length}
+      </p>
     </div>
+  );
+}
+
+function Chevron({ dir }) {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d={dir === 'left' ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'} />
+    </svg>
   );
 }

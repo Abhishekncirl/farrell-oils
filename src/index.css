@@ -245,6 +245,30 @@
     opacity: 1;
     transform: scale(1);
   }
+  .hero-slideshow {
+    touch-action: pan-y; /* vertical page scroll still works; sideways swipes change photo */
+  }
+  /* Corner arrows: small frosted-glass buttons over the photo. */
+  .hero-nav-btn {
+    display: inline-flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--color-brand-blue-dark);
+    background: rgb(255 255 255 / 0.75);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    backdrop-filter: blur(12px) saturate(180%);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+    transition: transform 100ms ease-out, background-color 150ms ease-out;
+  }
+  .hero-nav-btn:hover {
+    background: rgb(255 255 255 / 0.92);
+  }
+  .hero-nav-btn:active {
+    transform: scale(0.94);
+  }
 }
 
 @keyframes hero-in {
@@ -265,5 +289,12 @@
   .hero-slide-img {
     transform: none;
     transition: opacity 300ms ease-in-out;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .hero-nav-btn {
+    background: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
