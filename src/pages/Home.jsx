@@ -6,7 +6,7 @@ import Wave from '../components/Wave.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import CTASection from '../components/CTASection.jsx';
 import DeliveryMap from '../components/DeliveryMap.jsx';
-import HeroGallery from '../components/HeroGallery.jsx';
+import HeroSlideshow from '../components/HeroSlideshow.jsx';
 import { CheckIcon, DropIcon, PhoneIcon } from '../components/icons.jsx';
 
 export default function Home() {
@@ -36,8 +36,8 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mt-10 sm:mt-14">
-          <HeroGallery />
+        <div className="container-page mt-10 sm:mt-14">
+          <HeroSlideshow />
         </div>
 
         <div className="container-page mt-8">
