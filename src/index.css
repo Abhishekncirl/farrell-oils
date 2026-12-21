@@ -221,9 +221,78 @@
     letter-spacing: -0.02em; /* tighter tracking for large display text */
     text-wrap: balance;
   }
-  /* The photo settles into place once on load: no overshoot, transform/opacity only. */
-  .hero-image {
+  /*
+   * Hero photo strip: native horizontal scroll + centre snap (real momentum and
+   * edge bounce on touch). Slides share one height; the first photo (2:1)
+   * always fits the screen width; every photo can sit centred.
+   */
+  .hero-gallery {
+    --hero-h: min(440px, calc((100vw - 2rem) / 2));
+  }
+  .hero-strip {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* enough room at both ends for every photo to sit centred */
+    padding-inline: max(1rem, calc(50% - var(--hero-h) / 2));
+    padding-block: 0.5rem 1.75rem; /* room for the shadow */
+    /* The strip settles into place once on load: no overshoot, transform/opacity only. */
     animation: hero-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .hero-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .hero-strip:focus-visible {
+    outline-offset: -4px;
+  }
+  .hero-slide {
+    flex: none;
+    height: var(--hero-h);
+    scroll-snap-align: center;
+  }
+  .gallery-btn {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: var(--color-brand-blue);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), inset 0 0 0 1px rgb(0 0 0 / 0.08);
+    transition: transform 100ms ease-out, opacity 150ms ease-out;
+  }
+  .gallery-btn:active {
+    transform: scale(0.94);
+  }
+  .gallery-btn:disabled {
+    opacity: 0.35;
+  }
+  .gallery-dot {
+    height: 0.625rem;
+    width: 0.625rem;
+    border-radius: 9999px;
+    background: rgb(47 85 164 / 0.3);
+    transition: width 200ms ease-out, background-color 200ms ease-out;
+  }
+  /* 44px tap target around each small dot */
+  .gallery-dot {
+    position: relative;
+  }
+  .gallery-dot::after {
+    content: '';
+    position: absolute;
+    inset: -17px -8px;
+  }
+  .gallery-dot.is-active {
+    width: 1.75rem;
+    background: var(--color-brand-blue);
   }
 }
 
@@ -239,7 +308,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-image {
+  .hero-strip {
     animation: none;
+  }
+  .gallery-dot {
+    transition: none;
   }
 }

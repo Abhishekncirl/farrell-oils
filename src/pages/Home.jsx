@@ -6,6 +6,7 @@ import Wave from '../components/Wave.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import CTASection from '../components/CTASection.jsx';
 import DeliveryMap from '../components/DeliveryMap.jsx';
+import HeroGallery from '../components/HeroGallery.jsx';
 import { CheckIcon, DropIcon, PhoneIcon } from '../components/icons.jsx';
 
 export default function Home() {
@@ -35,17 +36,8 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="container-page mt-10 sm:mt-14">
-          <img
-            src={`${import.meta.env.BASE_URL}hero-tanker.webp`}
-            srcSet={`${import.meta.env.BASE_URL}hero-tanker-900.webp 900w, ${import.meta.env.BASE_URL}hero-tanker.webp 1760w`}
-            sizes="(min-width: 1152px) 1088px, 100vw"
-            width="1760"
-            height="880"
-            fetchPriority="high"
-            alt="Farrell Oils fuel tanker in blue and white Farrell Oils livery"
-            className="hero-image h-auto w-full rounded-3xl shadow-xl shadow-brand-blue/15"
-          />
+        <div className="mt-10 sm:mt-14">
+          <HeroGallery />
         </div>
 
         <div className="container-page mt-8">
