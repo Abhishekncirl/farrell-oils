@@ -128,7 +128,7 @@ export const site = {
   copy: {
     heroHeading: 'Fuel you can count on, from people you know.',
     heroIntro:
-      "Farrell Oils supplies Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms and businesses from our base on Main Street, Rush, Co. Dublin. One call to Sean and it's sorted.",
+      "Derv, petrol, gas oil, HVO and BluePlus AdBlue, delivered to farms and businesses across the Republic of Ireland. One call to Sean and it's sorted.",
     productsIntro: 'Delivered all across the Republic of Ireland.',
     careersIntro: 'Join a local team keeping farms and fleets fuelled across the Republic of Ireland.',
     storyHeading: 'About Farrell Oils',

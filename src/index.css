@@ -27,6 +27,7 @@
   --color-brand-green-deep: #1f5e1f;
   --color-brand-green-light: #a8d88a;
   --color-brand-green-tint: #eef8e8;
+  --color-brand-blue-tint: #eaf0fa;
   --color-brand-text-green: #4ca64c;
   --color-ink: #1f2937;
 }
@@ -206,5 +207,39 @@
   }
   .time-input::-webkit-date-and-time-value {
     text-align: left;
+  }
+}
+
+/* Home hero: sky-tinted background that carries on from the tanker photo's sky. */
+@layer components {
+  .hero-sky {
+    background: linear-gradient(180deg, var(--color-brand-blue-tint) 0%, #ffffff 85%);
+  }
+  .hero-display {
+    font-size: clamp(2.25rem, 5.2vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em; /* tighter tracking for large display text */
+    text-wrap: balance;
+  }
+  /* The photo settles into place once on load: no overshoot, transform/opacity only. */
+  .hero-image {
+    animation: hero-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image {
+    animation: none;
   }
 }
