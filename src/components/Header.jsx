@@ -17,6 +17,13 @@ const navItems = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const { pathname } = location;
   const contact = useContact();
 
@@ -29,7 +36,7 @@ export default function Header() {
     }`;
 
   return (
-    <header className="header-material sticky top-0 z-40 shadow-sm">
+    <header className={`header-material sticky top-0 z-40 transition-shadow duration-300 ${scrolled ? 'shadow-md shadow-black/5' : 'shadow-none'}`}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2"

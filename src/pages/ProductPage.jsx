@@ -81,7 +81,7 @@ export default function ProductPage() {
       </div>
 
       {/* Intro */}
-      <section aria-labelledby="intro-heading" className="container-page py-14 text-center">
+      <section data-reveal aria-labelledby="intro-heading" className="container-page py-14 text-center">
         <Accent center />
         <h2 id="intro-heading" className="mt-4 text-3xl font-extrabold uppercase text-ink sm:text-4xl">
           {product.name} by {site.name}
@@ -93,8 +93,10 @@ export default function ProductPage() {
       {/* Feature */}
       <section aria-labelledby="feature-heading" className="bg-brand-green-tint">
         <div className="container-page grid items-center gap-10 py-14 md:grid-cols-2">
-          <ProductVisual product={product} image={page.image} imageAlt={page.imageAlt} caption={page.imageCaption} />
-          <div>
+          <div data-reveal>
+            <ProductVisual product={product} image={page.image} imageAlt={page.imageAlt} caption={page.imageCaption} />
+          </div>
+          <div data-reveal style={{ '--reveal-delay': '120ms' }}>
             <Accent />
             <h2 id="feature-heading" className="mt-4 text-2xl font-extrabold uppercase text-ink sm:text-3xl">
               {page.featureTitle}
@@ -128,7 +130,7 @@ export default function ProductPage() {
         <p className="mt-3 text-lg">Here's what you get when you order from us:</p>
         <ol className="mt-6 grid gap-3 lg:grid-cols-2">
           {page.benefits.map((b, i) => (
-            <li key={b.title}>
+            <li key={b.title} data-reveal style={{ '--reveal-delay': `${i * 60}ms` }}>
               <details className="accordion group rounded-lg bg-brand-blue text-white transition-colors duration-200 open:bg-brand-blue-dark">
                 <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 font-extrabold [&::-webkit-details-marker]:hidden">
                   <span className="w-6 shrink-0">{i + 1}.</span>

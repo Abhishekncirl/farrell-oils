@@ -13,8 +13,8 @@ export default function ProductSizes({ sizes, productName }) {
       </h2>
       <p className="mt-3 text-lg">Order {productName} in the size that suits you.</p>
       <ul className="mt-8 flex flex-wrap items-end justify-center gap-x-6 gap-y-10 lg:justify-between">
-        {sizes.map((s) => (
-          <li key={s.label} className={`flex flex-col items-center text-center ${s.kind === 'tanker' ? 'w-56' : 'w-36'}`}>
+        {sizes.map((s, i) => (
+          <li key={s.label} data-reveal style={{ '--reveal-delay': `${i * 80}ms` }} className={`flex flex-col items-center text-center ${s.kind === 'tanker' ? 'w-56' : 'w-36'}`}>
             <div className="flex h-36 items-end justify-center text-brand-blue">
               {s.kind === 'can' && <Can litres={s.litres} scale={0.55 + 0.45 * (s.litres / maxLitres)} />}
               {s.kind === 'ibc' && <Ibc />}

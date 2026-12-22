@@ -33,6 +33,17 @@
 }
 
 @layer base {
+  /* Even line breaks: no lone word on the last line of a heading. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   html {
     scroll-behavior: smooth;
     /* Keep #anchor targets clear of the sticky header. */
@@ -296,5 +307,70 @@
     background: #ffffff;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+/* ---- Typography helpers ---- */
+@layer components {
+  /* Small label above a section heading */
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em; /* small caps text: slightly open tracking */
+    text-transform: uppercase;
+    color: var(--color-brand-green-dark);
+  }
+  /* Section headings: tight leading and tracking at large sizes */
+  .section-title {
+    font-size: clamp(1.875rem, 3.2vw, 2.625rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-brand-blue);
+  }
+  /* Product cards lift gently on hover */
+  .product-card {
+    transition:
+      transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 250ms ease-out;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px -12px rgb(31 59 117 / 0.25);
+  }
+  .product-card:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+  .product-card:has(a:focus-visible) {
+    outline: 3px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- Scroll reveal (see src/lib/reveal.js) ---- */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .product-card,
+  .product-card:hover,
+  .product-card:active {
+    transition: none;
+    transform: none;
   }
 }

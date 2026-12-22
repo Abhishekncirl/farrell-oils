@@ -61,12 +61,12 @@ export default function Home() {
       </section>
 
       {/* Our story */}
-      <section aria-labelledby="story-heading" className="container-page py-16 text-center">
-        <span aria-hidden="true" className="mx-auto block h-1 w-14 rounded-full bg-brand-green" />
-        <h2 id="story-heading" className="mt-4 text-3xl font-extrabold text-brand-blue sm:text-4xl">
+      <section aria-labelledby="story-heading" className="container-page py-20 text-center">
+        <p data-reveal className="eyebrow">Who we are</p>
+        <h2 data-reveal id="story-heading" className="section-title mt-3">
           {site.copy.storyHeading}
         </h2>
-        <div className="mx-auto mt-6 max-w-3xl space-y-5 text-lg leading-relaxed">
+        <div data-reveal className="mx-auto mt-6 max-w-3xl space-y-5 text-lg leading-relaxed text-ink/85">
           {site.copy.story.map((para) => (
             <p key={para.slice(0, 24)}>{para}</p>
           ))}
@@ -75,25 +75,31 @@ export default function Home() {
 
       {/* Products */}
       <section id="products" aria-labelledby="products-heading" className="container-page py-16">
-        <h2 id="products-heading" className="text-3xl font-extrabold text-brand-blue">
+        <p data-reveal className="eyebrow">What we supply</p>
+        <h2 data-reveal id="products-heading" className="section-title mt-3">
           Our products
         </h2>
-        <p className="mt-2 text-lg font-semibold text-brand-green-dark">{site.copy.productsIntro}</p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {site.products.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+        <p data-reveal className="mt-3 text-lg text-ink/80">
+          {site.copy.productsIntro}
+        </p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {site.products.map((p, i) => (
+            <div key={p.slug} data-reveal style={{ '--reveal-delay': `${i * 80}ms` }} className="flex">
+              <ProductCard product={p} />
+            </div>
           ))}
         </div>
       </section>
 
       {/* Delivery area */}
       <section aria-labelledby="area-heading" className="container-page grid items-center gap-10 py-16 md:grid-cols-2">
-        <div>
-          <h2 id="area-heading" className="text-3xl font-extrabold text-brand-blue">
+        <div data-reveal>
+          <p className="eyebrow">Where we deliver</p>
+          <h2 id="area-heading" className="section-title mt-3">
             Delivery area
           </h2>
-          <p className="mt-3 text-2xl font-bold text-brand-green-dark">{site.areaServedText}</p>
-          <p className="mt-3 text-lg">
+          <p className="mt-4 text-2xl font-bold tracking-tight text-brand-green-dark">{site.areaServedText}</p>
+          <p className="mt-3 text-lg text-ink/80">
             From our base in {contact.locality}, {contact.region}, we deliver to farms and businesses across the
             country.
           </p>
@@ -107,22 +113,32 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <DeliveryMap className="mx-auto w-full max-w-md" />
+        <div data-reveal style={{ '--reveal-delay': '120ms' }}>
+          <DeliveryMap className="mx-auto w-full max-w-md" />
+        </div>
       </section>
 
       {/* Why choose us */}
       <section aria-labelledby="why-heading" className="bg-brand-green-tint">
-        <div className="container-page py-16">
-          <h2 id="why-heading" className="text-3xl font-extrabold text-brand-blue">
+        <div className="container-page py-20">
+          <p data-reveal className="eyebrow">Our promise</p>
+          <h2 data-reveal id="why-heading" className="section-title mt-3">
             Why choose {site.name}
           </h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {site.copy.whyChooseUs.map((item) => (
-              <li key={item.title} className="flex gap-3 rounded-2xl bg-white p-5 shadow-sm">
-                <CheckIcon className="mt-1 h-5 w-5 shrink-0 text-brand-green-dark" />
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {site.copy.whyChooseUs.map((item, i) => (
+              <li
+                key={item.title}
+                data-reveal
+                style={{ '--reveal-delay': `${i * 70}ms` }}
+                className="flex gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-green-tint">
+                  <CheckIcon className="h-5 w-5 text-brand-green-dark" />
+                </span>
                 <div>
-                  <h3 className="font-extrabold text-brand-blue">{item.title}</h3>
-                  <p className="mt-1">{item.text}</p>
+                  <h3 className="text-lg font-extrabold tracking-tight text-brand-blue">{item.title}</h3>
+                  <p className="mt-1 text-ink/80">{item.text}</p>
                 </div>
               </li>
             ))}

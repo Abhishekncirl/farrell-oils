@@ -5,6 +5,9 @@ import { HelmetProvider } from 'react-helmet-async';
 import App from './App.jsx';
 import { ContactProvider } from './context/ContactContext.jsx';
 import './index.css';
+import { enableReveal } from './lib/reveal.js';
+
+enableReveal();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
