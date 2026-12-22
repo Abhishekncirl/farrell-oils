@@ -391,43 +391,6 @@
     -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, #000 30%, transparent 75%);
     mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, #000 30%, transparent 75%);
   }
-  .hero-drop {
-    filter: drop-shadow(0 14px 18px rgb(31 59 117 / 0.22)) drop-shadow(0 2px 3px rgb(31 59 117 / 0.15));
-    animation: drop-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--enter-delay, 0ms) both;
-  }
-}
-
-@keyframes drop-in {
-  from {
-    opacity: 0;
-    scale: 0.8;
-  }
-}
-
-/* Parallax: drops drift up at different speeds as the page scrolls (only
-   while scrolling; static in browsers without scroll-driven animation). */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-drop {
-      animation:
-        drop-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--enter-delay, 0ms) both,
-        drop-parallax linear both;
-      animation-timeline: auto, scroll(root);
-      animation-range: normal, 0 700px;
-    }
-  }
-}
-
-@keyframes drop-parallax {
-  to {
-    translate: 0 calc(var(--depth, 0.5) * -140px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-drop {
-    animation: none;
-  }
 }
 
 /* ---- Site-wide backdrop (see SiteBackdrop.jsx) ---- */
@@ -444,26 +407,5 @@
       auto,
       auto,
       auto;
-  }
-  .site-drop {
-    filter: drop-shadow(0 14px 18px rgb(31 59 117 / 0.2)) drop-shadow(0 2px 3px rgb(31 59 117 / 0.12));
-  }
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .site-drop {
-      animation: site-drop-parallax linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-}
-
-@keyframes site-drop-parallax {
-  from {
-    translate: 0 calc(var(--depth, 0.5) * 120px);
-  }
-  to {
-    translate: 0 calc(var(--depth, 0.5) * -120px);
   }
 }
