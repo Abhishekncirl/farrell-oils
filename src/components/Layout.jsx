@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import SiteBackdrop from './SiteBackdrop.jsx';
 import { startReveal } from '../lib/reveal.js';
 
 export default function Layout() {
@@ -20,7 +21,8 @@ export default function Layout() {
   useEffect(() => startReveal(document.getElementById('main')), []);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative isolate flex min-h-screen flex-col">
+      <SiteBackdrop />
       <Header />
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Outlet />

@@ -67,7 +67,7 @@ export default function Contact() {
         </section>
       </div>
 
-      <section aria-labelledby="enquiry-heading" className="bg-brand-green-tint">
+      <section aria-labelledby="enquiry-heading" className="bg-brand-green-tint/75">
         <div className="container-page py-16">
           <div className="mx-auto max-w-2xl">
             <h2 id="enquiry-heading" className="text-2xl font-extrabold text-brand-blue">

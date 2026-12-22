@@ -91,7 +91,7 @@ export default function ProductPage() {
       </section>
 
       {/* Feature */}
-      <section aria-labelledby="feature-heading" className="bg-brand-green-tint">
+      <section aria-labelledby="feature-heading" className="bg-brand-green-tint/75">
         <div className="container-page grid items-center gap-10 py-14 md:grid-cols-2">
           <div data-reveal>
             <ProductVisual product={product} image={page.image} imageAlt={page.imageAlt} caption={page.imageCaption} />

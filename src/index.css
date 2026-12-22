@@ -224,7 +224,7 @@
 /* Home hero: sky-tinted background that carries on from the tanker photo's sky. */
 @layer components {
   .hero-sky {
-    background: linear-gradient(180deg, var(--color-brand-blue-tint) 0%, #ffffff 85%);
+    background: linear-gradient(180deg, var(--color-brand-blue-tint) 0%, transparent 85%);
   }
   .hero-display {
     font-size: clamp(2.25rem, 5.2vw, 4rem);
@@ -372,5 +372,98 @@
   .product-card:active {
     transition: none;
     transform: none;
+  }
+}
+
+/* ---- Home hero depth (see HeroBackdrop.jsx) ---- */
+@layer components {
+  /* Soft pools of brand light behind the hero */
+  .hero-glow {
+    background:
+      radial-gradient(40rem 26rem at 12% 8%, rgb(74 120 194 / 0.22), transparent 70%),
+      radial-gradient(36rem 24rem at 90% 14%, rgb(168 216 138 / 0.35), transparent 70%),
+      radial-gradient(50rem 30rem at 50% 105%, rgb(47 85 164 / 0.14), transparent 70%);
+  }
+  /* Fine dot texture, fading out towards the edges */
+  .hero-dots {
+    background-image: radial-gradient(rgb(47 85 164 / 0.16) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, #000 30%, transparent 75%);
+  }
+  .hero-drop {
+    filter: drop-shadow(0 14px 18px rgb(31 59 117 / 0.22)) drop-shadow(0 2px 3px rgb(31 59 117 / 0.15));
+    animation: drop-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--enter-delay, 0ms) both;
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+/* Parallax: drops drift up at different speeds as the page scrolls (only
+   while scrolling; static in browsers without scroll-driven animation). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-drop {
+      animation:
+        drop-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--enter-delay, 0ms) both,
+        drop-parallax linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 700px;
+    }
+  }
+}
+
+@keyframes drop-parallax {
+  to {
+    translate: 0 calc(var(--depth, 0.5) * -140px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drop {
+    animation: none;
+  }
+}
+
+/* ---- Site-wide backdrop (see SiteBackdrop.jsx) ---- */
+@layer components {
+  .site-backdrop {
+    background-color: #ffffff;
+    background-image:
+      radial-gradient(rgb(47 85 164 / 0.09) 1px, transparent 1.2px),
+      radial-gradient(42rem 30rem at 0% 30%, rgb(74 120 194 / 0.12), transparent 70%),
+      radial-gradient(40rem 30rem at 100% 65%, rgb(168 216 138 / 0.22), transparent 70%),
+      radial-gradient(36rem 26rem at 15% 100%, rgb(168 216 138 / 0.16), transparent 70%);
+    background-size:
+      22px 22px,
+      auto,
+      auto,
+      auto;
+  }
+  .site-drop {
+    filter: drop-shadow(0 14px 18px rgb(31 59 117 / 0.2)) drop-shadow(0 2px 3px rgb(31 59 117 / 0.12));
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-drop {
+      animation: site-drop-parallax linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes site-drop-parallax {
+  from {
+    translate: 0 calc(var(--depth, 0.5) * 120px);
+  }
+  to {
+    translate: 0 calc(var(--depth, 0.5) * -120px);
   }
 }

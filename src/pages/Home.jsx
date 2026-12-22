@@ -7,6 +7,7 @@ import ProductCard from '../components/ProductCard.jsx';
 import CTASection from '../components/CTASection.jsx';
 import DeliveryMap from '../components/DeliveryMap.jsx';
 import HeroSlideshow from '../components/HeroSlideshow.jsx';
+import HeroBackdrop from '../components/HeroBackdrop.jsx';
 import { CheckIcon, DropIcon, PhoneIcon } from '../components/icons.jsx';
 
 export default function Home() {
@@ -16,7 +17,8 @@ export default function Home() {
       <Seo path="/" />
 
       {/* Hero: headline, then the tanker as the product shot */}
-      <section aria-labelledby="hero-heading" className="hero-sky relative overflow-hidden">
+      <section aria-labelledby="hero-heading" className="hero-sky relative isolate overflow-hidden">
+        <HeroBackdrop />
         <div className="container-page pt-12 text-center sm:pt-16">
           <p className="text-sm font-bold tracking-[0.12em] text-brand-green-dark uppercase">
             {site.name} · {contact.locality}, {contact.region}
@@ -119,7 +121,7 @@ export default function Home() {
       </section>
 
       {/* Why choose us */}
-      <section aria-labelledby="why-heading" className="bg-brand-green-tint">
+      <section aria-labelledby="why-heading" className="bg-brand-green-tint/75">
         <div className="container-page py-20">
           <p data-reveal className="eyebrow">Our promise</p>
           <h2 data-reveal id="why-heading" className="section-title mt-3">
