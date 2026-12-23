@@ -32,6 +32,12 @@ export const isValidEmail = (e) => typeof e === 'string' && EMAIL_RE.test(e.trim
 /** '+353 87 917 6881' -> 'tel:+353879176881' */
 export const telHref = (phone) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 
+/** Evenly spaced Irish mobile numbers: '+353 877078030' -> '+353 87 707 8030'. Others unchanged. */
+export function formatPhone(phone) {
+  const m = phone.replace(/[^\d+]/g, '').match(/^(?:\+353|0)(8\d)(\d{3})(\d{4})$/);
+  return m ? `+353 ${m[1]} ${m[2]} ${m[3]}` : phone;
+}
+
 /** One-line address, skipping empty parts. */
 export const formatAddress = (c) =>
   [c.building, c.street, c.locality, c.region, c.eircode, site.address.country].filter(Boolean).join(', ');

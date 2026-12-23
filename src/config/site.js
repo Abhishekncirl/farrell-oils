@@ -36,6 +36,10 @@ export const site = {
     email: 'farrelloils@gmail.com',
   },
 
+  // First names of the sales reps with a call button at the top of the home page.
+  // Their numbers come from Admin > Settings (sales representatives).
+  homeCallReps: ['Sean', 'Mitch'],
+
   address: {
     building: 'The Cross',
     street: 'Main Street',

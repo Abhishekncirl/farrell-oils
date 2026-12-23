@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { site } from '../config/site.js';
 import { useContact } from '../context/ContactContext.jsx';
+import { formatPhone, telHref } from '../lib/contact.js';
 import Seo from '../components/Seo.jsx';
 import Wave from '../components/Wave.jsx';
 import ProductCard from '../components/ProductCard.jsx';
@@ -12,6 +13,10 @@ import { CheckIcon, DropIcon, PhoneIcon } from '../components/icons.jsx';
 
 export default function Home() {
   const contact = useContact();
+  // Named call buttons, in the order set in site.js; skips anyone removed in Admin.
+  const callReps = site.homeCallReps
+    .map((first) => contact.salesReps.find((r) => r.name.trim().split(/\s+/)[0].toLowerCase() === first.toLowerCase()))
+    .filter(Boolean);
   return (
     <>
       <Seo path="/" />
@@ -31,10 +36,18 @@ export default function Home() {
             <Link to="/get-a-quote" className="btn btn-primary">
               Get a Quote
             </Link>
-            <a href={contact.phoneHref} className="btn btn-secondary">
-              <PhoneIcon className="h-5 w-5" />
-              Call {contact.phone}
-            </a>
+            {callReps.map((r) => (
+              <a key={r.name} href={telHref(r.phone)} className="btn btn-secondary">
+                <PhoneIcon className="h-5 w-5" />
+                {r.name.trim().split(/\s+/)[0]}: {formatPhone(r.phone)}
+              </a>
+            ))}
+            {callReps.length === 0 && (
+              <a href={contact.phoneHref} className="btn btn-secondary">
+                <PhoneIcon className="h-5 w-5" />
+                Call {contact.phone}
+              </a>
+            )}
           </div>
         </div>
 
