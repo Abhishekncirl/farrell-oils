@@ -46,6 +46,7 @@ export const site = {
     { name: 'Airport Energy', logo: { file: 'partner-airport-energy.jpg', width: 480, height: 318 } },
     { name: 'Top Oil Rush' },
     { name: "Top Oil Blake's Cross" },
+    { name: 'Top Oil Kilbarrack' },
   ],
 
   address: {
