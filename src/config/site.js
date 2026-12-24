@@ -38,7 +38,7 @@ export const site = {
 
   // First names of the sales reps with a call button at the top of the home page.
   // Their numbers come from Admin > Settings (sales representatives).
-  homeCallReps: ['Sean', 'Mitch'],
+  homeCallReps: ['Sean', 'Micheal'],
 
   address: {
     building: 'The Cross',
@@ -132,18 +132,18 @@ export const site = {
   copy: {
     heroHeading: 'Fuel you can count on, from people you know.',
     heroIntro:
-      "Derv, petrol, gas oil, HVO and BluePlus AdBlue, delivered to farms and businesses across the Republic of Ireland. One call to Sean and it's sorted.",
+      "Derv, petrol, gas oil, HVO and BluePlus AdBlue, delivered to farms and businesses across the Republic of Ireland. One call to Sean or Micheal and it's sorted.",
     productsIntro: 'Delivered all across the Republic of Ireland.',
     careersIntro: 'Join a local team keeping farms and fleets fuelled across the Republic of Ireland.',
     storyHeading: 'About Farrell Oils',
     story: [
       "Farrell Oils is a local fuel supplier based at The Cross on Main Street, Rush, Co. Dublin. From here we supply Derv, Petrol, Gas Oil, HVO and BluePlus AdBlue to farms, hauliers, contractors and businesses, and we deliver all across the Republic of Ireland.",
-      "We keep things simple. When you call Farrell Oils you talk to Sean, not a switchboard, and you get a clear, honest price. Whether it's a top-up for the tractor, a full load of diesel for your trucks, HVO for a business moving to a lower-carbon fuel, or bulk AdBlue by tanker or in 1,000 litre IBCs, we listen to what you need and get it to you.",
+      "We keep things simple. When you call Farrell Oils you talk to Sean or Micheal, not a switchboard, and you get a clear, honest price. Whether it's a top-up for the tractor, a full load of diesel for your trucks, HVO for a business moving to a lower-carbon fuel, or bulk AdBlue by tanker or in 1,000 litre IBCs, we listen to what you need and get it to you.",
       "Our customers trust us to keep their farms, fleets and machinery running, and we take that seriously. Fueling, powering, delivering: that's what we do, and we'd be glad to do it for you.",
     ],
     whyChooseUs: [
       { title: 'Local', text: 'Based at The Cross, Main Street, Rush, Co. Dublin.' },
-      { title: 'One name, one number', text: 'You deal with Sean, not a switchboard.' },
+      { title: 'A direct line', text: 'You deal with Sean or Micheal, not a switchboard.' },
       { title: 'Straight pricing', text: 'Clear quotes with no surprises.' },
       { title: 'Farm to fleet', text: 'From a top-up for the tractor to bulk diesel for your trucks.' },
       { title: 'Nationwide delivery', text: 'We deliver all across the Republic of Ireland.' },

@@ -13,8 +13,8 @@
 // Reasons that apply to every product; each page adds its own first.
 const sharedBenefits = [
   {
-    title: 'One name, one number',
-    text: 'You deal with Sean directly. No call centre, no being passed around. Ring, tell us what you need, and it gets sorted.',
+    title: 'A direct line',
+    text: 'You deal with Sean or Micheal directly. No call centre, no being passed around. Ring, tell us what you need, and it gets sorted.',
   },
   {
     title: 'Straight, competitive pricing',
