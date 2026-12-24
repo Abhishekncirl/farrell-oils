@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { site } from '../config/site.js';
 
 // Copies of the partner list on the moving track. Must be even: the track
@@ -8,7 +7,6 @@ const COPIES = 8;
 
 /** "Our trusted partners": logos and names scroll past in a continuous loop. */
 export default function PartnersMarquee() {
-  const [paused, setPaused] = useState(false);
   return (
     <section aria-labelledby="partners-heading" className="overflow-hidden py-16">
       <div className="container-page text-center">
@@ -19,7 +17,7 @@ export default function PartnersMarquee() {
       </div>
 
       <div className="marquee mt-10">
-        <div className={`marquee-track ${paused ? 'is-paused' : ''}`}>
+        <div className="marquee-track">
           {Array.from({ length: COPIES }, (_, copy) => (
             // Only the first copy is read out; the rest are visual repeats.
             <ul key={copy} aria-hidden={copy > 0 || undefined} className="marquee-group">
@@ -50,17 +48,6 @@ export default function PartnersMarquee() {
             </ul>
           ))}
         </div>
-      </div>
-
-      <div className="marquee-control mt-6 text-center">
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          className="rounded-full px-4 py-2 text-sm font-bold text-brand-blue hover:underline"
-        >
-          {paused ? 'Play' : 'Pause'}
-          <span className="sr-only"> scrolling partners</span>
-        </button>
       </div>
     </section>
   );

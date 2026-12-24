@@ -426,8 +426,7 @@
     display: flex;
     flex-shrink: 0;
   }
-  .marquee:hover .marquee-track,
-  .marquee-track.is-paused {
+  .marquee:hover .marquee-track {
     animation-play-state: paused;
   }
 
@@ -448,8 +447,7 @@
       justify-content: center;
       row-gap: 1rem;
     }
-    .marquee-group[aria-hidden],
-    .marquee-control {
+    .marquee-group[aria-hidden] {
       display: none;
     }
   }
