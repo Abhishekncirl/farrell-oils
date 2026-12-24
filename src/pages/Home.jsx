@@ -5,7 +5,7 @@ import { formatPhone, telHref } from '../lib/contact.js';
 import Seo from '../components/Seo.jsx';
 import Wave from '../components/Wave.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import CTASection from '../components/CTASection.jsx';
+import PartnersMarquee from '../components/PartnersMarquee.jsx';
 import DeliveryMap from '../components/DeliveryMap.jsx';
 import HeroSlideshow from '../components/HeroSlideshow.jsx';
 import HeroBackdrop from '../components/HeroBackdrop.jsx';
@@ -161,7 +161,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CTASection />
+      <PartnersMarquee />
     </>
   );
 }

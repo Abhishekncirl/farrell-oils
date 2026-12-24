@@ -40,6 +40,9 @@ export const site = {
   // Their numbers come from Admin > Settings (sales representatives).
   homeCallReps: ['Sean', 'Micheal'],
 
+  // Names in the "Our trusted partners" strip at the bottom of the home page.
+  partners: ['Airport Energy', 'Top Oil Rush', "Top Oil Blake's Cross"],
+
   address: {
     building: 'The Cross',
     street: 'Main Street',

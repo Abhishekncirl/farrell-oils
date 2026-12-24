@@ -409,3 +409,54 @@
       auto;
   }
 }
+
+/* ---- Trusted partners strip (see PartnersMarquee.jsx) ---- */
+@layer components {
+  .marquee {
+    padding-block: 0.5rem; /* room for card shadows */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 80s linear infinite;
+  }
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .marquee:hover .marquee-track,
+  .marquee-track.is-paused {
+    animation-play-state: paused;
+  }
+
+  /* No movement: show each partner once, centred. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .marquee-track {
+      width: auto;
+      justify-content: center;
+      animation: none;
+    }
+    .marquee-group {
+      flex-shrink: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 1rem;
+    }
+    .marquee-group[aria-hidden],
+    .marquee-control {
+      display: none;
+    }
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
